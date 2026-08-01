@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-deep-blue: #030509;
+  --color-deep-blue-dark: #000000;
+  --color-electric-blue: #FF0033;
+  --color-electric-blue-light: #FF3366;
+  --color-cyan-glow: #FF0033;
+  --color-off-white: #F5F7FA;
+
+  --font-sans: var(--font-sans-custom), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading-custom), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+:root {
+  --background: #030509;
+  --foreground: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #030509;
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar for clean aesthetic */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Base Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* Lenis Smooth Scroll Recommended Setup */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* ─── Animated Gradient Border ───────────────────────────────────── */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-rotate {
+  to { --border-angle: 360deg; }
+}
+
+.animated-border {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#05070D, #05070D) padding-box,
+    conic-gradient(
+      from var(--border-angle),
+      transparent 25%,
+      rgba(46, 92, 255, 0.8) 50%,
+      transparent 75%
+    ) border-box;
+  animation: border-rotate 4s linear infinite;
+}
+
+/* ─── Noise Texture Overlay ──────────────────────────────────────── */
+.noise-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  z-index: 1;
+}
+
+/* ─── Marquee ─────────────────────────────────────────────────────── */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marquee-track--left {
+  animation: marquee-left 28s linear infinite;
+}
+.marquee-track--right {
+  animation: marquee-right 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Glitch Effect ───────────────────────────────────────────────── */
+@keyframes glitch-clip-1 {
+  0%   { clip-path: inset(20% 0 60% 0); transform: translate(-4px, 0); }
+  25%  { clip-path: inset(70% 0 10% 0); transform: translate(4px, 0); }
+  50%  { clip-path: inset(40% 0 45% 0); transform: translate(-2px, 0); }
+  75%  { clip-path: inset(10% 0 80% 0); transform: translate(3px, 0); }
+  100% { clip-path: inset(20% 0 60% 0); transform: translate(-4px, 0); }
+}
+@keyframes glitch-clip-2 {
+  0%   { clip-path: inset(60% 0 20% 0); transform: translate(4px, 0); }
+  25%  { clip-path: inset(10% 0 70% 0); transform: translate(-4px, 0); }
+  50%  { clip-path: inset(45% 0 40% 0); transform: translate(2px, 0); }
+  75%  { clip-path: inset(80% 0 10% 0); transform: translate(-3px, 0); }
+  100% { clip-path: inset(60% 0 20% 0); transform: translate(4px, 0); }
+}
+
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch::before {
+  color: rgba(46, 92, 255, 0.8);
+  animation: glitch-clip-1 3s steps(1) infinite;
+}
+.glitch::after {
+  color: rgba(255,255,255,0.6);
+  animation: glitch-clip-2 3s steps(1) infinite;
+  animation-delay: 0.15s;
+}
+
+/* ─── Clip-path helpers ───────────────────────────────────────────── */
+.clip-reveal-enter {
+  clip-path: inset(0 100% 0 0);
+}
+.clip-reveal-visible {
+  clip-path: inset(0 0% 0 0);
+  transition: clip-path 1s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ─── Underline draw ──────────────────────────────────────────────── */
+.underline-draw {
+  position: relative;
+}
+.underline-draw::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-electric-blue);
+  transition: width 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.underline-draw:hover::after {
+  width: 100%;
+}
+
+/* ─── Curtain transition classes ─────────────────────────────────── */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+@layer utilities {
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[var(--color-electric-blue)] to-white;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+}
