@@ -22,7 +22,7 @@ export function Preloader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, filter: "url(#liquid-transition)" }}
           transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[99999] bg-[#05070D] flex items-center justify-center noise-overlay"
+          className="fixed inset-0 z-[99999] bg-[#000000] flex items-center justify-center noise-overlay"
         >
           {/* SVG Filter for Liquid Transition */}
           <svg className="hidden">

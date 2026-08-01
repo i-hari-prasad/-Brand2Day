@@ -112,7 +112,7 @@ function ProjectCard({ project, onClick, index }: { project: ProjectData; onClic
         </div>
       </div>
       
-      <div className="absolute inset-0 bg-gradient-to-t from-[#05070D] via-[#05070D]/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
       
       <motion.div
         animate={{ opacity: hovered ? 0.3 : 0 }}
@@ -154,7 +154,7 @@ export function Work() {
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
 
   return (
-    <section id="work" className="py-24 md:py-32 bg-[#05070D] relative z-10 border-t border-white/5 noise-overlay">
+    <section id="work" className="py-24 md:py-32 bg-[#000000] relative z-10 border-t border-white/5 noise-overlay">
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, Variants } from "framer-motion";
 import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 
@@ -22,7 +22,7 @@ export function Footer() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -32,7 +32,7 @@ export function Footer() {
     },
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
@@ -44,7 +44,7 @@ export function Footer() {
   return (
     <footer
       ref={ref}
-      className="bg-[#05070D] text-white border-t border-white/10 relative overflow-hidden"
+      className="bg-[#000000] text-white border-t border-white/10 relative overflow-hidden"
     >
       <div className="absolute inset-0 bg-noise opacity-[0.02] pointer-events-none" />
       

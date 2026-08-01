@@ -56,7 +56,7 @@ export function Process() {
   const contentInView = useInView(contentRef, { once: true, margin: "-80px" });
 
   return (
-    <section ref={sectionRef} className="relative w-full min-h-screen py-24 md:py-32 overflow-hidden border-t border-white/5 bg-[#030509]">
+    <section ref={sectionRef} className="relative w-full min-h-screen py-24 md:py-32 overflow-hidden border-t border-white/5 bg-[#000000]">
       {/* Background Image & Overlays */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
@@ -66,7 +66,7 @@ export function Process() {
           className="object-cover opacity-40 mix-blend-screen"
         />
         {/* Deep blue overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#030509] via-transparent to-[#030509]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#000000] via-transparent to-[#000000]" />
         <div className="absolute inset-0 bg-[var(--color-electric-blue)] opacity-[0.03] mix-blend-screen" />
       </div>
 
@@ -128,7 +128,7 @@ export function Process() {
                 initial={{ opacity: 0, scale: 0 }}
                 animate={contentInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.5, delay: 0.8 + (i * 0.2) }}
-                className="relative z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#030509] border border-[var(--color-electric-blue)]/60 shadow-[0_0_20px_rgba(29,78,216,0.25)]"
+                className="relative z-10 flex items-center justify-center w-12 h-12 rounded-full bg-[#000000] border border-[var(--color-electric-blue)]/60 shadow-[0_0_20px_rgba(29,78,216,0.25)]"
               >
                 <span className="text-white text-sm font-bold">{step.num}</span>
               </motion.div>
@@ -199,7 +199,7 @@ export function Process() {
           initial={{ opacity: 0, y: 30 }}
           animate={contentInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="relative rounded-2xl border border-white/10 bg-[#030509]/60 backdrop-blur-xl p-8 lg:p-10 shadow-2xl"
+          className="relative rounded-2xl border border-white/10 bg-[#000000]/60 backdrop-blur-xl p-8 lg:p-10 shadow-2xl"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x divide-white/10">
             {STATS.map((stat, i) => (

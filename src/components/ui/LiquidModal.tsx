@@ -35,7 +35,7 @@ export function LiquidModal({ isOpen, onClose, project }: LiquidModalProps) {
           animate={{ opacity: 1, filter: "blur(0px)" }}
           exit={{ opacity: 0, filter: "url(#liquid-modal-filter)" }}
           transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[99999] bg-[#05070D] overflow-y-auto flex flex-col"
+          className="fixed inset-0 z-[99999] bg-[#000000] overflow-y-auto flex flex-col"
         >
           {/* Filter for Liquid Transition */}
           <svg className="hidden">
@@ -67,7 +67,7 @@ export function LiquidModal({ isOpen, onClose, project }: LiquidModalProps) {
               className="object-cover"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#05070D] to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#000000] to-transparent" />
             <div className="absolute bottom-10 left-10 md:left-20">
               <h2 className="text-5xl md:text-8xl font-bold uppercase tracking-tighter text-white mb-4">
                 {project.title}

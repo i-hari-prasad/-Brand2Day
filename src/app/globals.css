@@ -3,7 +3,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-deep-blue: #030509;
+  --color-deep-blue: #000000;
   --color-deep-blue-dark: #000000;
   --color-electric-blue: #FF0033;
   --color-electric-blue-light: #FF3366;
@@ -15,13 +15,13 @@
 }
 
 :root {
-  --background: #030509;
+  --background: #000000;
   --foreground: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #030509;
+    --background: #000000;
     --foreground: #ffffff;
   }
 }
@@ -80,7 +80,7 @@ html.lenis, html.lenis body {
 .animated-border {
   border: 1px solid transparent;
   background:
-    linear-gradient(#05070D, #05070D) padding-box,
+    linear-gradient(#000000, #000000) padding-box,
     conic-gradient(
       from var(--border-angle),
       transparent 25%,

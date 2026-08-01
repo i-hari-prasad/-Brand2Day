@@ -17,7 +17,7 @@ export function Gallery() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
-    <section id="gallery" className="py-24 md:py-32 bg-[#05070D] relative z-10 border-t border-white/5 noise-overlay">
+    <section id="gallery" className="py-24 md:py-32 bg-[#000000] relative z-10 border-t border-white/5 noise-overlay">
       <div className="container mx-auto px-6 md:px-12">
         <div className="mb-16 text-center">
           <p className="text-[var(--color-electric-blue)] text-xs font-bold uppercase tracking-widest mb-3">

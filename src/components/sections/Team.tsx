@@ -98,7 +98,7 @@ function TeamCard({ member, index }: { member: TeamMember; index: number }) {
         {/* Front Face */}
         <div className="absolute inset-0 backface-hidden rounded-2xl border border-white/10 bg-[#0A0F1E] overflow-hidden group-hover:border-[var(--color-electric-blue)]/50 transition-colors duration-500 group-hover:shadow-[0_0_30px_rgba(46,92,255,0.2)]">
           <Image src={member.image} alt={member.name} fill className="object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#05070D] via-[#05070D]/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#000000] via-[#000000]/40 to-transparent" />
           <div className="absolute bottom-6 left-6 right-6">
             <h4 className="text-xl font-bold uppercase tracking-wide text-white mb-1">{member.name}</h4>
             <p className="text-[var(--color-electric-blue)] text-xs font-bold uppercase tracking-widest">{member.role}</p>
@@ -144,7 +144,7 @@ function TeamCard({ member, index }: { member: TeamMember; index: number }) {
 
 export function Team() {
   return (
-    <section id="team" className="py-24 md:py-32 bg-[#05070D] relative z-10 border-t border-white/5 noise-overlay">
+    <section id="team" className="py-24 md:py-32 bg-[#000000] relative z-10 border-t border-white/5 noise-overlay">
       <div className="container mx-auto px-6 md:px-12">
         <div className="mb-16 text-center">
           <p className="text-[var(--color-electric-blue)] text-xs font-bold uppercase tracking-widest mb-3">
